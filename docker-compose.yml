@@ -21,3 +21,11 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
+    environment:
+      - WAHA_API_KEY=6ced647a85a2401d8c8a3a6c7437af85
+      - WAHA_DASHBOARD_USERNAME=admin
+      - WAHA_DASHBOARD_PASSWORD=admin123
+      - WHATSAPP_SWAGGER_USERNAME=admin
+      - WHATSAPP_SWAGGER_PASSWORD=admin123
+    volumes:
+      - /home/ubuntu/docker/waha-data:/app/data
