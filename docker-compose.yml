@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:stable
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_PROTOCOL=https
+      - N8N_HOST=n8n.dhardhes.com
+      - WEBHOOK_URL=https://n8n.dhardhes.com/
+      - NODE_ENV=production
+    volumes:
+      - /home/ubuntu/docker/n8n/data:/home/node/.n8n
+
+  waha:
+    image: devlikeapro/waha-plus:latest
+    container_name: waha
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
